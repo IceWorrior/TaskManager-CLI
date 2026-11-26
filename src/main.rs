@@ -1,16 +1,32 @@
 mod Task;
-fn main() {
 
+use std::io;
+use chrono::{Local, NaiveDate};
+fn main() {
    use crate::Task::Task;
 
-   //let name = String::from("test");
-   let name = String::new();
-   let time = String::from("monday");
-   let end_time = String::from("tuesday");
-   let id:u8 = 1;
+   let mut tasks: Vec<Result<Task,_>> = Vec::new();
 
-   let task1 = Task::new(name,id,time,end_time);
+   let mut input = String::new();
+   println!("Enter the name for the task: ");
+   io::stdin().read_line(&mut input).expect("name is not entered!");
 
-   println!("{:?}",task1);
+   let name = input.to_string();
+
+   let mut input = String::new();
+   println!("Enter the date the task should be completed: ");
+   io::stdin().read_line(&mut input).unwrap();
+
+   let end_date = NaiveDate::parse_from_str(input.trim(), "%d/%m/%Y").unwrap();
+
+   let id = (tasks.len()+1) as u8;
+
+   let task = Task::new(name,id,end_date);
+
+   tasks.push(task);
+
+   for t in tasks{
+    println!("{:?}",t);
+   }
 
 }

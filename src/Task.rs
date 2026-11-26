@@ -1,23 +1,26 @@
+use chrono::{Local, NaiveDate};
+
 #[derive(Debug)]
 pub struct Task{
     pub name: String,
     pub id: u8,
-    pub time: String,
-    pub end_time: String,
+    pub time: NaiveDate,
+    pub end_time: NaiveDate,
 }
 
 impl Task{
-    pub fn new(name:String,id:u8,time:String,end_time:String) -> Result<Task,String>{
+    pub fn new(name:String,id:u8,end_time:NaiveDate) -> Result<Self,String>{
         
         if name.is_empty(){
             return Err(String::from("name is empty"));
         }
 
         Ok(
-            Task{
+            Self{
+            
                 name,
                 id,
-                time,
+                time:Local::now().date_naive(),
                 end_time,
         })
     }
