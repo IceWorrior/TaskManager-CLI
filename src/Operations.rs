@@ -1,0 +1,44 @@
+use crate::Task::Task;
+
+pub fn create(task:Task, tasks:&mut Vec<Result<Task,String>>){
+    tasks.push(Ok(task));
+    println!("Task created successfully");
+}
+
+pub fn show(tasks: &mut Vec<Result<Task,String>>){
+    
+    if tasks.is_empty(){
+        println!("No Tasks!");
+        std::process::exit(0);
+    }
+    
+    for task in tasks{
+       match task{
+        Ok(task) =>  {
+            println!("name: {}",task.name.trim());
+            println!("Id: {}",task.id);
+            println!("Date of creation: {}",task.time);
+            println!("Date of completion: {}",task.end_time);
+        }
+        Err(error) => println!("problem in the task insertion.")
+       }
+    }
+}
+
+pub fn update(id: u8, tasks:&Vec<Result<Task,String>>){
+
+    for task in tasks{
+        match task{
+            Ok(task) => {
+            if id == task.id{
+                println!("found Id: {}",id);
+            }
+            else{
+                println!("Id not found!");
+            }
+        }
+        Err(error) => println!("Invalid Id") 
+        }
+    }
+}
+
