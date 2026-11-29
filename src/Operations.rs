@@ -1,5 +1,6 @@
 use crate::Task::Task;
 
+
 pub fn create(task:Task, tasks:&mut Vec<Result<Task,String>>){
     tasks.push(Ok(task));
     println!("Task created successfully");
@@ -25,13 +26,14 @@ pub fn show(tasks: &mut Vec<Result<Task,String>>){
     }
 }
 
-pub fn update(id: u8, tasks:&Vec<Result<Task,String>>){
+pub fn search(id: u8, tasks:&Vec<Result<Task,String>>){
 
     for task in tasks{
         match task{
             Ok(task) => {
             if id == task.id{
-                println!("found Id: {}",id);
+                println!("Id found!");
+                println!("{:?}",task);
             }
             else{
                 println!("Id not found!");

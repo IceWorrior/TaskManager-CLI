@@ -9,7 +9,8 @@ fn main() {
     let mut tasks: Vec<Result<Task, String>> = Vec::new();
 
     while true {
-        println!("Enter 1 to create new task and 0 to exit: ");
+        println!("Enter 1 to create new task and 0 to exit ");
+        println!("Enter 2 to search a task");
         let mut input = String::new();
         io::stdin()
             .read_line(&mut input)
@@ -39,6 +40,16 @@ fn main() {
                 create(task, &mut tasks);
             }
 
+            2 =>{
+                let mut input = String::new();
+                println!("Enter the id for the task to search: ");
+                io::stdin().read_line(&mut input).expect("error in reading");
+                let input: u8 = input.trim().parse().expect("not valid number");
+                use crate::Operations::search;
+                println!("Searching for Id {}:",input);
+                search(input,&tasks);
+            }
+
             0 => break,
             _ => println!("invalid value")
         }
@@ -49,11 +60,5 @@ fn main() {
     use crate::Operations::show;
     show(&mut tasks);
 
-    use crate::Operations::update;
-    println!("Searching for Id 1:");
-    update(3,&tasks);
-}
-
-fn update(){
-   
+    
 }
