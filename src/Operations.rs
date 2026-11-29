@@ -44,3 +44,15 @@ pub fn search(id: u8, tasks:&Vec<Result<Task,String>>){
     }
 }
 
+
+pub fn delete(id: u8, tasks:&mut Vec<Result<Task,String>>){
+    for i in 0..tasks.len(){
+        if let Ok(task) = &tasks[i]{
+            if task.id == id{
+                tasks.remove(i);
+                println!("Task removed!");
+                break;
+            }
+        }
+    }
+}

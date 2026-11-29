@@ -10,7 +10,7 @@ fn main() {
 
     while true {
         println!("Enter 1 to create new task and 0 to exit ");
-        println!("Enter 2 to search a task");
+        println!("Enter 2 to search a task and 3 to delete a task");
         let mut input = String::new();
         io::stdin()
             .read_line(&mut input)
@@ -48,6 +48,15 @@ fn main() {
                 use crate::Operations::search;
                 println!("Searching for Id {}:",input);
                 search(input,&tasks);
+            }
+
+            3 => {
+                let mut input = String::new();
+                println!("Enter the id for the task to search: ");
+                io::stdin().read_line(&mut input).expect("error in reading");
+                let input: u8 = input.trim().parse().expect("not valid number");
+                use crate::Operations::delete;
+                delete(input, &mut tasks);
             }
 
             0 => break,
