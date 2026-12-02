@@ -3,10 +3,12 @@ mod Task;
 
 use chrono::{Local, NaiveDate};
 use std::io;
+use std::fs::File;
 
 fn main() {
     use crate::Task::*;
     let mut tasks: Vec<Result<Task, String>> = Vec::new();
+    let mut file = File::options().append(true).open("Task.json").expect("failed to open file");
 
     while true {
         println!("Enter 1 to create new task and 0 to exit ");
@@ -24,7 +26,7 @@ fn main() {
                     .read_line(&mut input)
                     .expect("name is not entered!");
 
-                let name = input.to_string();
+                let name = input.trim().to_string();
 
                 let mut input = String::new();
                 println!("Enter the date the task should be completed: ");
@@ -37,7 +39,7 @@ fn main() {
                 let task = Task::new(name, id, end_date);
                 let task = task.unwrap();
                 use crate::Operations::create;
-                create(task, &mut tasks);
+                create(task, &mut tasks, &mut file);
             }
 
             2 =>{

@@ -1,9 +1,16 @@
 use crate::Task::Task;
+use std::fs::File;
+use std::io::Write;
 
 
-pub fn create(task:Task, tasks:&mut Vec<Result<Task,String>>){
+pub fn create(task:Task, tasks:&mut Vec<Result<Task,String>>, file:&mut File){
     tasks.push(Ok(task));
     println!("Task created successfully");
+    let j_task = serde_json::to_string_pretty(&tasks)
+      .expect("failed to convert to json");
+    writeln!(file,"{}", j_task).expect("failed to write");
+
+    
 }
 
 pub fn show(tasks: &mut Vec<Result<Task,String>>){

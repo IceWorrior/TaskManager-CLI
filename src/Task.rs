@@ -1,6 +1,8 @@
 use chrono::{Local, NaiveDate};
+use serde::{Serialize,Deserialize};
 
 #[derive(Debug)]
+#[derive(Serialize,Deserialize)]
 pub struct Task{
     pub name: String,
     pub id: u8,
